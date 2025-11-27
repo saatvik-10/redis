@@ -16,6 +16,9 @@ app.post("/submit", async (req, res) => {
         await client.lPush("submission", JSON.stringify({
             problemId, userId, code, language
         }))
+
+        //should be stored in a db here
+
         res.status(200).send("Submission successful")
     } catch (err) {
         console.log(err)
