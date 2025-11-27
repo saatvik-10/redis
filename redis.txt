@@ -1,0 +1,28 @@
+docker run --name my-redis -p 6379:6379 redis
+docker exec -it <id> sh
+redis-cli
+
+[BASIC GETTER AND SETTER]
+set user "<name>"
+get user
+del user
+
+[CACHING DATA]
+set tracks "[{a: "abc", b: "bcd"}]"
+set tracks:<id> "[{a: "abc", b: "bcd"}]"
+
+[HASH TO STORE MULTIPLE VALUES FOR A SINGLE KEY]
+hset user:100 name "sm" email "sm@gmail.com"
+hget user:100 name
+hget user:100 email
+
+[PUSHING TO A QUEUE]
+lpush <payload>
+lpush <payload>
+
+[POPPING FROM A QUEUE]
+rpop <payload>
+rpop <payload>
+
+[BLOCKING POP FROM A QUEUE]
+brpop <payload> <seconds>
